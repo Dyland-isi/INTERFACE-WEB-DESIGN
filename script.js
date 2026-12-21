@@ -9,8 +9,14 @@
     }
   };
 
+  // A video marked data-manual is driven by its own page's script. Left in
+  // here it would be force-played on load and the pause handler below would
+  // undo every attempt to stop it — which makes honouring prefers-reduced-
+  // motion on such a video impossible.
+  const auto = () => document.querySelectorAll('video:not([data-manual])');
+
   const initVideos = () => {
-    document.querySelectorAll('video').forEach(v => {
+    auto().forEach(v => {
       // Belt-and-braces: ensure all the attributes iOS needs
       v.muted = true;
       v.setAttribute('muted', '');
@@ -34,7 +40,7 @@
 
   // Retry on first interaction (iOS unblocks autoplay after user gesture)
   const retryAll = () => {
-    document.querySelectorAll('video').forEach(tryPlay);
+    auto().forEach(tryPlay);
   };
   ['touchstart', 'scroll', 'click'].forEach(ev => {
     window.addEventListener(ev, retryAll, { once: true, passive: true });
@@ -599,4 +605,26 @@ async function handleProjectSubmit(e) {
   });
   document.addEventListener('click', () => closeAll());
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+})();
+
+/* ---- Live app preview ----------------------------------------------------
+   Scales a fixed-size app frame to whatever width its container ends up.
+   The frame is laid out at SRC_W and transformed down, so --pv-k is simply
+   the ratio of the two; a ResizeObserver keeps it right through fluid
+   resizes and orientation changes, which a one-off read at load would miss. */
+(function () {
+  var SRC_W = 1440;
+  var boxes = document.querySelectorAll('.app-window-live');
+  if (!boxes.length) return;
+  var fit = function (box) {
+    box.style.setProperty('--pv-k', (box.clientWidth / SRC_W).toFixed(5));
+  };
+  boxes.forEach(function (box) {
+    fit(box);
+    if (window.ResizeObserver) new ResizeObserver(function () { fit(box); }).observe(box);
+  });
+  // Fallback for browsers with no ResizeObserver.
+  if (!window.ResizeObserver) {
+    window.addEventListener('resize', function () { boxes.forEach(fit); }, { passive: true });
+  }
 })();
