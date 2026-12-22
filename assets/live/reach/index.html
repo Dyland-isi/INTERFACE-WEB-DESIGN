@@ -4,6 +4,21 @@
    Glass needs something to sit over or it renders as a dark rectangle;
    a gradient or a wallpaper is the thing we did not want, so this is a
    single even field and the panels refract that. */
+/* THE root cause of the two previews not matching.
+
+   Both builds paint html/body at rgba(255,255,255,0.055) — nearly clear —
+   so what you actually see through them is the browser's default canvas.
+   The OS build declares `color-scheme: dark`, which makes that canvas dark
+   (~#121212); Reach left it at `normal`, so its canvas was the white
+   default. Same CSS on every layer above, two completely different windows:
+   OS rendered near rgb(35), Reach near rgb(95).
+
+   Nothing in the DOM shows this. color-scheme is invisible to
+   getComputedStyle(el).backgroundColor, to elementsFromPoint and to
+   background-image checks, which is why it survived several rounds of
+   measurement that all reported the builds as identical. If these two ever
+   diverge again, check color-scheme before anything else. */
+html { color-scheme: dark !important; }
 html, body { background: rgba(255,255,255,0.055) !important; }
 .atmos { display: none !important; }
 /* Added for the Interface site's embed. Both builds expose the same variable
@@ -62,6 +77,23 @@ html, body { background: rgba(255,255,255,0.055) !important; }
    Note `background:` here, not `background-color:` — the shorthand is what
    resets background-image to none and takes the sheen off. Same blur and
    saturation as the OS panel, and no shadow. */
+/* THE one that mattered. Every Reach surface carries a ::before pinned to
+   inset 0 painting linear-gradient(152deg, rgba(255,255,255,0.26) ...) —
+   a 26% white sheet over the whole card. The OS build kills exactly this
+   with `.card::before, .panel::before { content: none }`; Reach never had
+   that applied, so its windows rendered around rgb(95) against the OS
+   window's rgb(35).
+
+   It defeated three rounds of measurement because a ::before is invisible
+   to getComputedStyle(el).backgroundImage and to elementsFromPoint: every
+   check said the two builds were identical while the screen plainly showed
+   they were not. If these ever drift again, check pseudo-elements FIRST. */
+.card::before, .card::after,
+.os-main::before, .os-rail::before, .ask::before,
+.kpi::before, .seg::before {
+  content: none !important;
+}
+
 .card, .os-rail, .ask {
   background: var(--glass-1) !important;
   -webkit-backdrop-filter: blur(30px) saturate(118%) !important;
