@@ -42,6 +42,25 @@ html, body { background: rgba(255,255,255,0.055) !important; }
    OS panel, just never given a fill. This is the OS build's own panel
    treatment, applied to it. The cards keep their own --glass-1 and now
    stack on top of it exactly as the OS cards stack on theirs. */
+/* Reach's surfaces carry a lit sheen — a white linear-gradient over the
+   fill, a softer blur and a drop shadow. The OS build deliberately strips
+   exactly this in its own embed block ("no gradient sheen and no lit bevel,
+   both of which only read as a surface"), so side by side Reach read as a
+   lighter, glossier window even though every colour value matched: the
+   sheen is a background-IMAGE, so comparing background-color says they are
+   identical while the eye says otherwise.
+
+   Note `background:` here, not `background-color:` — the shorthand is what
+   resets background-image to none and takes the sheen off. Same blur and
+   saturation as the OS panel, and no shadow. */
+.card, .os-rail, .ask {
+  background: var(--glass-1) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(118%) !important;
+  backdrop-filter: blur(30px) saturate(118%) !important;
+  border: 1px solid var(--edge-soft) !important;
+  box-shadow: none !important;
+}
+
 .os-main {
   background: var(--glass-1) !important;
   -webkit-backdrop-filter: blur(30px) saturate(118%) !important;
