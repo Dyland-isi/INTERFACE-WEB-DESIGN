@@ -78,7 +78,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="style.css?v=f1047ab" />
+<link rel="stylesheet" href="style.css?v=c8d7e05" />
 </head>
 <body class="loading page-archive">
 
@@ -151,6 +151,35 @@
     <p>Interface Archive is in development. If scattered information is slowing your business down, tell us how it's stored today and what people struggle to find.</p>
     <a href="contact.html?intent=archive" class="hero-cta-btn primary caps">Tell us about your files<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
   </div></section>
+  <!-- Archive is in development, so the page's own ask is the waitlist.
+       Same endpoint, IDs and handler as every other form on the site, so
+       handleWaitlistSubmit in script.js picks it up with no new code; if
+       the endpoint ever stops resolving, that handler falls back to a
+       mailto to the same inbox. -->
+  <section class="sx" id="waitlist">
+    <div class="hero-signup" style="max-width:none">
+      <p class="sx-eyebrow">Interface Archive / In development</p>
+      <h2 class="sx-title wide" style="margin:10px 0 14px">Be first to get one.</h2>
+      <p class="sx-lede" style="margin-bottom:26px">Archive isn&rsquo;t finished yet. Leave your email and we&rsquo;ll come to you when there&rsquo;s something to see &mdash; the first units, and the people who&rsquo;ll get them first.</p>
+      <p class="hero-signup-label">Join the waitlist</p>
+      <form id="waitlistForm" action="https://formspree.io/f/mnjwqevo" method="POST" onsubmit="handleWaitlistSubmit(event)">
+        <input type="hidden" name="_subject" value="Interface Archive waitlist signup" />
+        <input type="hidden" name="_replyto" id="w-replyto" />
+        <input type="hidden" name="product" value="Interface Archive" />
+        <div class="hero-signup-row">
+          <input class="hero-signup-input" id="w-email" name="email" type="email" placeholder="you@company.com" required />
+          <button class="hero-signup-btn form-submit" type="submit" aria-label="Join the waitlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+      <div class="form-success" id="waitlistSuccess">
+        <h3>You&rsquo;re on the list.</h3>
+        <p>We&rsquo;ll email you when Interface Archive is ready to show.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="contact">
     <h2>Prefer to talk it through?<br><em>That works too.</em></h2>
     <div class="links">
@@ -162,7 +191,7 @@
   </section>
 </main>
 
-<script src="script.js?v=f1047ab"></script>
-<script src="assets/systems.js?v=f1047ab"></script>
+<script src="script.js?v=c8d7e05"></script>
+<script src="assets/systems.js?v=c8d7e05"></script>
 </body>
 </html>

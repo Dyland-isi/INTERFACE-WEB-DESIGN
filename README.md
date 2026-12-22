@@ -14,7 +14,7 @@ Live at **https://www.interfacecardiff.com**
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home. Orb scroll stage → Interface Archive hero → product list, OS and Reach running in their own rows |
+| `index.html` | Home. Orb scroll stage → Interface Archive hero (CTA → the Archive waitlist) → product list, OS and Reach running in their own rows |
 | `solutions.html` | Services. Anchored: `#agents` `#automation` `#software` `#infrastructure` |
 | `work.html` | Case studies |
 | `design.html` | Design offering |
@@ -164,6 +164,28 @@ carry; against a flat page it reads as a grey rectangle parked behind the
 window rather than as atmosphere, and it was removed. Tint, edge and rim are
 what this backdrop honestly supports.
 
+A seamless light version was tried too — both builds re-inked for a light
+surface, running directly on the page with no window at all. It was rejected:
+these are meant to read as dark glass windows.
+
+### Why Reach has a panel override
+
+The two previews sit one above the other, so any difference in tone between
+them is obvious, and at first Reach read noticeably lighter and busier than
+OS. The cause is structural, not colour: **both builds already use identical
+values** (`--glass-1` at `0.10` for cards, the same window tint), but the OS
+build puts one `.panel` across about 70% of its window, so nearly everything
+you see is backed by glass, while Reach's cards floated straight on the window
+with bare gaps between them.
+
+`main.os-main` is Reach's equivalent of that panel — same place in the layout,
+same size — it had simply never been given a fill. The override at the end of
+`assets/live/reach/index.html` applies the OS build's own panel treatment to
+it, so the cards stack on it exactly as the OS cards stack on theirs.
+
+If the two ever drift apart again, check this before touching any colour: it
+is almost certainly coverage, not the values.
+
 ### Local edits to the vendored builds
 
 Both are near-verbatim copies. The deliberate differences, all commented in
@@ -213,6 +235,26 @@ left: 50%; transform: translateX(-50%); width: min(100%, 1420px);
 and everything inside it is sized in **percentages of that column**, never
 `vw`. If you add anything to the hero, size it the same way, or it will look
 right up to 1440px and break above it.
+
+---
+
+## The Archive waitlist
+
+Archive is in development, so the homepage hero's CTA goes to
+`archive.html#waitlist` rather than to the product page generally.
+
+That form reuses the site's one Formspree endpoint and the **same element IDs**
+as the waitlist on `download.html` and `software.html` (`waitlistForm`,
+`waitlistSuccess`, `w-email`, `w-replyto`), so `handleWaitlistSubmit` in
+`script.js` picks it up with no new JS. A hidden `_subject` tells the three
+apart in the inbox. If the endpoint ever stops resolving, that handler already
+falls back to a `mailto:` to the same address.
+
+The one thing it needs of its own is colour: the `.hero-signup-*` controls are
+drawn for a dark card, with `--ink-inv` text on a white translucent fill,
+because everywhere else they sit inside one. On the Archive page they sit on
+the light page, where that renders as near-white on near-white. The `#waitlist`
+block in `style.css` is that light variant.
 
 ---
 

@@ -2061,7 +2061,9 @@ html { scrollbar-gutter: stable; }
      reach into the frame to stop it, so the honest thing is to not run it. */
   .app-window-frame { display: none; }
   .app-window-live::after {
-    content: "Interface OS"; position: absolute; inset: 0;
+    /* Named per frame: two different builds use this, so a hard-coded
+       "Interface OS" labelled the Reach window wrongly. */
+    content: attr(data-label); position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
     font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
     text-transform: uppercase; color: rgba(255,255,255,0.4);
@@ -2123,3 +2125,37 @@ html { scrollbar-gutter: stable; }
     0 1px 2px rgba(0,0,0,0.22),
     0 44px 90px -30px rgba(0,0,0,0.42);
 }
+
+
+/* ===== ARCHIVE WAITLIST ====================================================
+   The .hero-signup set is drawn for a dark surface — ink-inv text on a white
+   translucent fill — because everywhere else it sits inside a dark card. On
+   the Archive page it sits on the light page instead, where that renders as
+   near-white on near-white. Same control, light surface. */
+#waitlist .hero-signup { max-width: 470px; }
+#waitlist .hero-signup-label {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
+  margin-bottom: 12px;
+}
+#waitlist .hero-signup-input {
+  color: var(--ink);
+  background: rgba(27,27,27,0.035);
+  border-color: rgba(27,27,27,0.18);
+}
+#waitlist .hero-signup-input::placeholder { color: rgba(27,27,27,0.36); }
+#waitlist .hero-signup-input:focus {
+  border-color: rgba(27,27,27,0.42);
+  box-shadow: 0 0 0 3px rgba(27,27,27,0.06);
+}
+#waitlist .hero-signup-btn {
+  background: rgba(20,20,22,0.92);
+  border-color: rgba(20,20,22,0.92);
+  color: var(--ink-inv);
+}
+#waitlist .hero-signup-btn:hover { background: var(--ink); }
+
+/* The success panel is centred and inverse-inked for the same reason. */
+#waitlist .form-success { text-align: left; padding: 10px 0 0; }
+#waitlist .form-success h3 { color: var(--ink); }
+#waitlist .form-success p { color: var(--ink-2); }
