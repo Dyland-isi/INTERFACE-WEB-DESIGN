@@ -2159,3 +2159,41 @@ html { scrollbar-gutter: stable; }
 #waitlist .form-success { text-align: left; padding: 10px 0 0; }
 #waitlist .form-success h3 { color: var(--ink); }
 #waitlist .form-success p { color: var(--ink-2); }
+
+/* ===== REACH FREE TRIAL ====================================================
+   Lives inside .sx-cta.glass, so the surface, radius and padding all come
+   from there; this is only the list and the button. */
+.trial-list {
+  list-style: none; margin: 26px 0 0; padding: 0;
+  display: grid; gap: 11px;
+}
+.trial-list li {
+  position: relative; padding-left: 26px;
+  font-size: 15.5px; line-height: 1.5; color: rgba(236,236,236,0.82);
+}
+.trial-list li::before {
+  content: ""; position: absolute; left: 4px; top: 0.62em;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(236,236,236,0.5);
+}
+/* The last line is the objection-handler, not a feature. */
+.trial-list li:last-child { color: var(--ink-inv); }
+.trial-list li:last-child::before { background: var(--ink-inv); }
+
+.trial-signup { max-width: 520px; margin-top: 32px; }
+.trial-btn {
+  flex-shrink: 0;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.02em;
+  background: var(--ink-inv); color: var(--ink);
+  border: 1px solid var(--ink-inv); border-radius: 999px;
+  padding: 13px 26px; cursor: none; white-space: nowrap;
+  transition: opacity 0.15s;
+}
+.trial-btn:hover { opacity: 0.86; }
+.trial .form-success { text-align: left; padding: 10px 0 0; }
+
+@media (max-width: 560px) {
+  .trial-signup .hero-signup-row { flex-direction: column; }
+  .trial-btn { width: 100%; padding: 14px 20px; }
+}
