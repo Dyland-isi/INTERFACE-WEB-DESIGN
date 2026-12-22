@@ -29,6 +29,15 @@ html, body { background: rgba(255,255,255,0.055) !important; }
   --ink-2: rgba(246,246,246,0.86) !important;
   --ink-3: rgba(246,246,246,0.68) !important;
   --ink-4: rgba(246,246,246,0.44) !important;
+
+  /* Reach's accent is pure #ffffff and 16 rules use it, including the
+     engagement chart's area fill — one path covering ~170k px2 of the frame
+     at 22% white. Against the OS preview next to it, which has no large
+     bright region at all, that single wedge is what still made this window
+     read lighter once the sheen was gone. Dimmed to a soft grey: the
+     monochrome language is intact (bright still means active or positive)
+     and the chart stays perfectly legible, it just stops dominating. */
+  --accent: #c2c2c6 !important;
 }
 
 /* The two previews sat side by side on the homepage and did not match: the
