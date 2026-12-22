@@ -78,7 +78,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="style.css?v=e7d2a95" />
+<link rel="stylesheet" href="style.css?v=a4c81fe" />
 </head>
 <body class="loading page-reach">
 
@@ -150,16 +150,19 @@
     <p>Interface Reach is in development. Tell us who you're trying to sell to and how you find them today.</p>
     <a href="contact.html?intent=reach" class="hero-cta-btn primary caps">Tell us who you want to reach<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
   </div></section>
-  <!-- Reach is tagged Available on the homepage, so the ask here is the
-       trial rather than a waitlist. Same Formspree endpoint, IDs and
-       handler as every other form on the site (handleWaitlistSubmit picks
-       it up with no new JS, and falls back to a mailto if the endpoint
-       stops resolving); the hidden _subject is what tells it apart in the
+  <!-- Reach is still in development, so the ask is a place in the queue
+       rather than an instant trial: the trial is what you get when your
+       turn comes, which is why the button says "Join the waitlist" and not
+       "Start your free trial". Same Formspree endpoint, IDs and handler as
+       every other form on the site (handleWaitlistSubmit picks it up with
+       no new JS, and falls back to a mailto if the endpoint stops
+       resolving); the hidden _subject is what tells it apart in the
        inbox. -->
   <section class="sx" id="trial">
     <div class="sx-cta glass trial">
-      <p class="sx-eyebrow" style="color:rgba(236,236,236,.45)">Interface Reach</p>
+      <p class="sx-eyebrow" style="color:rgba(236,236,236,.45)">Interface Reach / Early access</p>
       <h2 class="sx-title">14 days free.</h2>
+      <p>Reach opens to a first group soon. Join the waitlist and we&rsquo;ll set your trial up as soon as there&rsquo;s a place for you &mdash; here&rsquo;s what you get when it starts.</p>
       <ul class="trial-list">
         <li>10 individually researched prospects</li>
         <li>Personalised outreach drafts</li>
@@ -169,17 +172,17 @@
       </ul>
       <div class="hero-signup trial-signup">
         <form id="waitlistForm" action="https://formspree.io/f/mnjwqevo" method="POST" onsubmit="handleWaitlistSubmit(event)">
-          <input type="hidden" name="_subject" value="Interface Reach free trial signup" />
+          <input type="hidden" name="_subject" value="Interface Reach 14-day trial waitlist" />
           <input type="hidden" name="_replyto" id="w-replyto" />
-          <input type="hidden" name="product" value="Interface Reach &mdash; 14 day trial" />
+          <input type="hidden" name="product" value="Interface Reach &mdash; 14 day trial waitlist" />
           <div class="hero-signup-row">
             <input class="hero-signup-input" id="w-email" name="email" type="email" placeholder="you@company.com" required />
-            <button class="trial-btn form-submit" type="submit">Start your free trial</button>
+            <button class="trial-btn form-submit" type="submit">Join the waitlist</button>
           </div>
         </form>
         <div class="form-success" id="waitlistSuccess">
-          <h3>You&rsquo;re in.</h3>
-          <p>We&rsquo;ll set your trial up and email you the details shortly.</p>
+          <h3>You&rsquo;re on the list.</h3>
+          <p>We&rsquo;ll email you as soon as your 14 days are ready to start.</p>
         </div>
       </div>
     </div>
@@ -196,7 +199,7 @@
   </section>
 </main>
 
-<script src="script.js?v=e7d2a95"></script>
-<script src="assets/systems.js?v=e7d2a95"></script>
+<script src="script.js?v=a4c81fe"></script>
+<script src="assets/systems.js?v=a4c81fe"></script>
 </body>
 </html>
